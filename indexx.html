@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027, Tee ✨</title>
+    <!-- Cute Sparkle Tab Icon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --bg-cream: #faf6f0;
+            --bg-soft: #efe8de;
+            --midnight: #0c1733;
+            --midnight-deep: #060b1a;
+            --slate-blue: #182b52;
+            --gold: #c9a24b;
+            --gold-bright: #e8cf86;
+            --ink-dark: #1d2433;
+            --ink-muted: #5d6475;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--ink-dark);
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .script-font {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .serif-font {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .text-gold {
+            color: var(--gold);
+        }
+
+        .text-midnight {
+            color: var(--midnight);
+        }
+
+        /* --- Shimmer / Gold Dust Overlay --- */
+        #shimmer-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .particle {
+            position: absolute;
+            top: -10px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translateY(105vh) translateX(20px); opacity: 0; }
+        }
+
+        /* --- Shared Gold Button Hover Styles --- */
+        .btn-gold-outline {
+            border: 1px solid var(--gold-bright);
+            color: var(--gold-bright);
+            background-color: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold-outline:hover,
+        .btn-gold-outline:focus {
+            background-color: var(--gold-bright);
+            color: var(--midnight-deep);
+            border-color: var(--gold-bright);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(232, 207, 134, 0.35);
+        }
+
+        .btn-gold-solid {
+            background: linear-gradient(145deg, #e8cf86, #c9a24b);
+            color: var(--midnight-deep);
+            border: 1px solid #fff3d1;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold-solid:hover,
+        .btn-gold-solid:focus {
+            background: linear-gradient(145deg, #fff3d1, #e8cf86);
+            color: var(--midnight);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(232, 207, 134, 0.45);
+        }
+
+        /* --- Intro Overlay (Midnight & Gold Wax Seal) --- */
+        #intro-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #1b2f5e 0%, #060b1a 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        #intro-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .wax-seal-btn {
+            background: linear-gradient(145deg, #e8cf86, #b88c32);
+            border: 3px solid #fff3d1;
+            color: var(--midnight-deep);
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45), inset 0 0 15px rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 2.5s infinite;
+        }
+
+        .wax-seal-btn:hover {
+            background: linear-gradient(145deg, #fff3d1, #d4ab4e);
+            color: var(--midnight);
+            border-color: #ffffff;
+            transform: scale(1.08);
+            box-shadow: 0 12px 45px rgba(232, 207, 134, 0.65);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(160deg, var(--midnight-deep) 0%, var(--midnight) 55%, #1d3566 100%);
+            color: var(--bg-cream);
+            position: relative;
+            padding: 4rem 1rem;
+        }
+
+        .hero-title {
+            font-size: clamp(3.3rem, 9.5vw, 6.2rem);
+            background: linear-gradient(to right, #e8cf86, #fff8e7, #c9a24b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .gold-divider {
+            height: 1px;
+            width: 120px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 1.5rem auto;
+        }
+
+        /* --- Scroll Reveal Animation --- */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Warm Ivory Stationery Letter Card --- */
+        .letter-card {
+            background: #ffffff;
+            border: 1px solid rgba(201, 162, 75, 0.45);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(12, 23, 51, 0.08);
+            position: relative;
+            padding: 12px;
+        }
+
+        .letter-inner {
+            border: 1px dashed rgba(201, 162, 75, 0.45);
+            border-radius: 14px;
+            padding: 2.5rem 1.75rem;
+        }
+
+        @media (min-width: 768px) {
+            .letter-inner {
+                padding: 3.5rem 3rem;
+            }
+        }
+
+        /* --- Wishes Card (Deep Slate Blue) --- */
+        .wishes-card {
+            background: var(--slate-blue);
+            color: var(--bg-cream);
+            border-radius: 24px;
+            border: 1px solid rgba(232, 207, 134, 0.4);
+            box-shadow: 0 20px 45px rgba(12, 23, 51, 0.24);
+            transition: background 0.6s ease, border-color 0.6s ease;
+        }
+
+        .wishes-card.finished {
+            background: linear-gradient(145deg, var(--midnight-deep), var(--midnight));
+            border-color: var(--gold-bright);
+        }
+
+        .wish-box {
+            min-height: 115px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Progress Bar */
+        .progress-track {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        /* Email Reply Box */
+        .reply-textarea {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(232, 207, 134, 0.55);
+            color: #fff8e7;
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 0.95rem;
+            resize: none;
+            transition: all 0.3s ease;
+        }
+
+        .reply-textarea::placeholder {
+            color: rgba(255, 248, 231, 0.6);
+        }
+
+        .reply-textarea:focus {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: var(--gold-bright);
+            color: #ffffff;
+            outline: none;
+            box-shadow: 0 0 12px rgba(232, 207, 134, 0.25);
+        }
+
+        /* Finale Closing Animation */
+        .finale-pop {
+            animation: popUp 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popUp {
+            0% { opacity: 0; transform: scale(0.9) translateY(15px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Falling Gold Dust & Sparkles -->
+    <div id="shimmer-container"></div>
+
+    <!-- 1. INTRO SCREEN (Midnight & Gold Wax Seal) -->
+    <div id="intro-screen" class="text-center px-3">
+        <p class="text-uppercase small mb-3" style="letter-spacing: 3px; color: var(--gold-bright);">January 1, 2027</p>
+        <h2 class="serif-font fst-italic display-6 mb-4 text-light">A New Year note for Tee...</h2>
+        <button id="openEnvelopeBtn" class="wax-seal-btn">Open</button>
+        <p class="small mt-4" style="color: rgba(255,248,231,0.7);">Tap the seal to open your card</p>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+
+        <!-- 2. HERO SECTION -->
+        <header class="hero-section d-flex flex-column align-items-center justify-content-center text-center">
+            <div class="container position-relative" style="z-index: 15;">
+                <p class="text-uppercase small mb-2" style="letter-spacing: 4px; color: var(--gold-bright);">A Fresh Start • 2027</p>
+                <h1 class="script-font hero-title mb-0">Happy New Year</h1>
+                <div class="gold-divider"></div>
+                <h2 class="serif-font fst-italic fw-normal h2 mb-5" style="color: #f5e6d3;">Tee ✨</h2>
+                <a href="#letter" class="btn btn-gold-outline rounded-pill px-4 py-2 small">
+                    Read Your Note ↓
+                </a>
+            </div>
+        </header>
+
+        <!-- 3. NEW YEAR LETTER SECTION -->
+        <section id="letter" class="py-5 my-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 fade-up">
+                        <div class="letter-card text-center">
+                            <div class="letter-inner">
+                                <h3 class="script-font text-midnight display-4 mb-4">Dear Tee,</h3>
+                                <p class="serif-font fs-4 lh-lg mb-4" style="color: var(--ink-dark);">
+                                    I hope 2027 brings you good health, genuine happiness, and all the good things 
+                                    this life can offer. May you stay that happy girl, stay productive at work, and 
+                                    step into better days with peace of mind. Thank you for making it through last 
+                                    year with me. Wishing you nothing but joy, strength, and steady growth this year.
+                                </p>
+                                <div class="gold-divider"></div>
+                                <p class="small text-uppercase mb-1" style="letter-spacing: 2px; color: var(--ink-muted);">Warm Wishes</p>
+                                <p class="script-font text-midnight display-6 mb-0">JP</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. INTERACTIVE "MY WISHES FOR YOU" WITH CLEAR FINALE & EMAIL REPLY -->
+        <section class="py-5 my-5" id="wishes">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6 text-center fade-up">
+                        <div class="wishes-card p-4 p-md-5" id="wishesCard">
+                            
+                            <!-- Active Wishes View -->
+                            <div id="wishesActive">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <p class="text-uppercase small mb-0" style="letter-spacing: 2px; color: var(--gold-bright);">For 2027</p>
+                                    <span class="small fw-medium" style="color: var(--gold-bright);" id="wishCounter">0 / 5</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill" id="progressFill"></div>
+                                </div>
+                                <h4 class="script-font display-5 text-light mb-3">My Wishes for You</h4>
+                                <div class="wish-box serif-font fst-italic text-light my-3 px-2" id="wishText">
+                                    "Tap below to start..."
+                                </div>
+                                <button id="nextWishBtn" class="btn btn-gold-outline rounded-pill px-4 py-2 small">
+                                    Read Wish 1 ✨
+                                </button>
+                            </div>
+
+                            <!-- Grand Finale View (Revealed at the End) -->
+                            <div id="wishesFinale" class="d-none finale-pop py-2">
+                                <p class="text-uppercase small mb-2" style="letter-spacing: 3px; color: var(--gold-bright);">Cheers to a New Chapter</p>
+                                <h4 class="script-font display-4 mb-3" style="color: var(--gold-bright);">Happy New Year, Tee ✨</h4>
+                                <p class="serif-font fs-4 fst-italic text-light mb-4 lh-base">
+                                    May 2027 be kind to you in every way and bring you everything your heart hopes for.
+                                </p>
+                                <div class="gold-divider"></div>
+                                <p class="small text-uppercase mb-1" style="letter-spacing: 2px; color: rgba(255,248,231,0.75);">Warmly</p>
+                                <p class="script-font display-5 text-light mb-4">JP</p>
+
+                                <!-- Email Reply Box -->
+                                <div class="mt-4 pt-3" style="border-top: 1px dashed rgba(232, 207, 134, 0.35);">
+                                    <p class="small text-uppercase mb-2" style="letter-spacing: 2px; color: var(--gold-bright);">Send a Note Back</p>
+                                    <textarea id="replyMessage" class="form-control reply-textarea mb-3" rows="3" placeholder="Type your reply here..."></textarea>
+                                    <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center">
+                                        <button id="sendEmailBtn" class="btn btn-gold-solid rounded-pill px-4 py-2 small">
+                                            Send Email 💌
+                                        </button>
+                                        <button id="replayBtn" class="btn btn-gold-outline rounded-pill px-4 py-2 small">
+                                            Read Again ↺
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center pb-4 small" style="color: var(--ink-muted);">
+            Wishing you all the best in 2027, Tee. ✨ JP
+        </footer>
+
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Gold Dust & Shimmer Generator
+            const shimmerContainer = document.getElementById('shimmer-container');
+            const particleCount = 45;
+
+            for (let i = 0; i < particleCount; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                
+                const isGold = Math.random() > 0.4;
+                const size = Math.random() * 4 + 2 + 'px';
+                
+                p.style.width = size;
+                p.style.height = size;
+                p.style.background = isGold ? '#e8cf86' : '#ffffff';
+                p.style.boxShadow = isGold ? '0 0 8px #e8cf86' : '0 0 5px #fff';
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.animationDuration = Math.random() * 7 + 6 + 's';
+                p.style.animationDelay = Math.random() * 5 + 's';
+                p.style.opacity = Math.random() * 0.6 + 0.2;
+
+                shimmerContainer.appendChild(p);
+            }
+
+            // 2. Wax Seal Envelope Intro + Confetti
+            const introScreen = document.getElementById('intro-screen');
+            const openBtn = document.getElementById('openEnvelopeBtn');
+
+            openBtn.addEventListener('click', () => {
+                introScreen.classList.add('hidden');
+                confetti({
+                    particleCount: 100,
+                    spread: 75,
+                    origin: { y: 0.6 },
+                    colors: ['#e8cf86', '#0c1733', '#182b52', '#ffffff']
+                });
+            });
+
+            // 3. Smooth Scroll Reveal Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+            // 4. Interactive Wishes Carousel with Clear Ending
+            const wishes = [
+                "Good health and strength in every single day of 2027.",
+                "May you stay that happy girl with genuine reasons to smile.",
+                "Steady progress, wins, and being productive at work.",
+                "Peace of mind, lighter days, and zero sleepless nights.",
+                "All the good things this life has to offer, coming your way."
+            ];
+
+            let currentWish = 0;
+            const wishesCard = document.getElementById('wishesCard');
+            const wishesActive = document.getElementById('wishesActive');
+            const wishesFinale = document.getElementById('wishesFinale');
+            const wishText = document.getElementById('wishText');
+            const wishCounter = document.getElementById('wishCounter');
+            const progressFill = document.getElementById('progressFill');
+            const nextWishBtn = document.getElementById('nextWishBtn');
+            const replayBtn = document.getElementById('replayBtn');
+
+            nextWishBtn.addEventListener('click', () => {
+                if (currentWish < wishes.length) {
+                    wishText.style.opacity = 0;
+                    setTimeout(() => {
+                        wishText.textContent = `"${wishes[currentWish]}"`;
+                        wishText.style.opacity = 1;
+                        currentWish++;
+
+                        wishCounter.textContent = `${currentWish} / ${wishes.length}`;
+                        progressFill.style.width = `${(currentWish / wishes.length) * 100}%`;
+
+                        if (currentWish < wishes.length) {
+                            nextWishBtn.textContent = `Next Wish (${currentWish + 1} of ${wishes.length}) ✨`;
+                        } else {
+                            nextWishBtn.textContent = "See Closing Note ✨";
+                            nextWishBtn.classList.remove('btn-gold-outline');
+                            nextWishBtn.classList.add('btn-gold-solid');
+                        }
+                    }, 220);
+                } else {
+                    wishesActive.classList.add('d-none');
+                    wishesCard.classList.add('finished');
+                    wishesFinale.classList.remove('d-none');
+
+                    confetti({
+                        particleCount: 140,
+                        spread: 90,
+                        origin: { y: 0.7 },
+                        colors: ['#e8cf86', '#0c1733', '#182b52', '#ffffff']
+                    });
+                }
+            });
+
+            // 5. Email Reply Button
+            const sendEmailBtn = document.getElementById('sendEmailBtn');
+            const replyMessage = document.getElementById('replyMessage');
+
+            sendEmailBtn.addEventListener('click', () => {
+                const email = 'pheselejeremiah@gmail.com';
+                const subject = 'Happy New Year 2027';
+                const customText = replyMessage.value.trim();
+                const body = customText
+                    ? customText
+                    : "Happy New Year JP! I just read my 2027 card ✨";
+
+                const mailtoUrl = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                window.location.href = mailtoUrl;
+            });
+
+            // Replay button resets cleanly
+            replayBtn.addEventListener('click', () => {
+                currentWish = 0;
+                wishCounter.textContent = `0 / ${wishes.length}`;
+                progressFill.style.width = '0%';
+                wishText.textContent = '"Tap below to start..."';
+                nextWishBtn.textContent = 'Read Wish 1 ✨';
+                nextWishBtn.classList.remove('btn-gold-solid');
+                nextWishBtn.classList.add('btn-gold-outline');
+                wishesCard.classList.remove('finished');
+                wishesFinale.classList.add('d-none');
+                wishesActive.classList.remove('d-none');
+            });
+        });
+    </script>
+</body>
+</html>
